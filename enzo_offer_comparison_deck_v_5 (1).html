@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMOD Growth Options — Offer Comparison (v5)</title>
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --paper:#ffffff;
+      --ink:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+      --soft:#f8fafc;
+      --soft2:#f1f5f9;
+      --accent:#2563eb;
+      --accent2:#0ea5e9;
+      --good:#16a34a;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --shadow: 0 10px 30px rgba(2,6,23,.10);
+      --shadow2: 0 8px 20px rgba(2,6,23,.08);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1200px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: #0b0c10;
+      color: #0f172a;
+      overflow-x:hidden;
+    }
+
+    
+    .deck{
+      width:100%;
+      min-height:100vh;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(37,99,235,.18), rgba(11,12,16,0) 60%),
+                  radial-gradient(900px 700px at 90% 20%, rgba(14,165,233,.12), rgba(11,12,16,0) 60%),
+                  linear-gradient(180deg, #07080b 0%, #0b0c10 35%, #0b0c10 100%);
+      padding: 26px 22px 40px;
+    }
+
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 0;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(11,12,16,.72) 0%, rgba(11,12,16,.40) 100%);
+      border-bottom: 1px solid rgba(226,232,240,.10);
+      margin-bottom: 16px;
+    }
+
+    .topbar-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      padding: 0 6px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      color: rgba(255,255,255,.92);
+    }
+    .brand .dot{
+      width:12px;height:12px;border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(37,99,235,.18);
+    }
+    .brand .name{ font-weight:800; letter-spacing:-.2px; }
+    .brand .sub{ color: rgba(255,255,255,.60); font-weight:600; font-size: 12px; }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(226,232,240,.14);
+      color: rgba(255,255,255,.78);
+      box-shadow: 0 10px 20px rgba(0,0,0,.20);
+      font-size: 13px;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .pill b{ color: rgba(255,255,255,.92); }
+
+    .btn{
+      cursor:pointer;
+      border: 1px solid rgba(226,232,240,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn.primary{
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:white;
+      box-shadow: 0 12px 22px rgba(37,99,235,.22);
+    }
+
+    
+    .slides{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:flex;
+      flex-direction:column;
+      gap: 18px;
+      padding: 0 6px;
+    }
+
+    .slide{
+      background: var(--paper);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226,232,240,.70);
+      padding: 42px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.dark{
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(226,232,240,.16);
+      color: rgba(255,255,255,.90);
+      box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.70);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(226,232,240,.18);
+      padding: 9px 12px;
+      border-radius: 999px;
+    }
+    .kicker.light{
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    h1,h2,h3{ margin: 0 0 10px; letter-spacing:-.03em; }
+
+    .title{
+      font-size: 44px;
+      line-height: 1.05;
+      font-weight: 900;
+      color: rgba(255,255,255,.95);
+      margin-top: 16px;
+    }
+
+    .subtitle{
+      margin-top: 14px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: rgba(255,255,255,.72);
+      max-width: 980px;
+    }
+
+    .metaRow{
+      margin-top: 26px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+    }
+
+    .metaTag{
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(226,232,240,.16);
+      font-size: 13px;
+      color: rgba(255,255,255,.80);
+      font-weight: 700;
+    }
+
+    .grid2{ display:grid; grid-template-columns: 1.08fr .92fr; gap: 22px; align-items:stretch; }
+    .grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid4{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card{
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius2);
+      padding: 18px 18px;
+      box-shadow: var(--shadow2);
+    }
+
+    .card.white{
+      background:#fff;
+    }
+
+    .card.tight{ padding: 14px 14px; }
+
+    .card h3{
+      font-size: 18px;
+      margin-bottom: 8px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .muted{ color: var(--muted); }
+
+    .big{
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing:-.03em;
+      line-height:1.05;
+    }
+
+    .small{ font-size: 13px; color: var(--muted); }
+
+    .row{
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .badge .dot{
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .badge.gray .dot{ background: #64748b; }
+    .badge.green .dot{ background: var(--good); }
+    .badge.orange .dot{ background: var(--warn); }
+
+    .story{
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .storyline{
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 980px;
+    }
+
+    .callout{
+      background: linear-gradient(135deg, rgba(37,99,235,.10), rgba(14,165,233,.08));
+      border: 1px solid rgba(37,99,235,.22);
+      border-radius: var(--radius2);
+      padding: 16px 16px;
+    }
+
+    .callout b{ color: var(--ink); }
+
+    .divider{
+      height:1px;
+      background: var(--line);
+      margin: 18px 0;
+    }
+
+    
+    .flow{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items:stretch;
+    }
+
+    .node{
+      position:relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 12px;
+      min-height: 86px;
+    }
+
+    .node .t{ font-weight: 900; font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+    .node .d{ font-size: 12px; color: var(--muted); line-height:1.45; }
+
+    .node.accent{
+      border: 1px solid rgba(37,99,235,.30);
+      background: linear-gradient(135deg, rgba(37,99,235,.08), rgba(14,165,233,.06));
+    }
+
+    .node.gray{
+      background: var(--soft2);
+    }
+
+    .arrowLine{
+      position:absolute;
+      inset: auto -14px 12px auto;
+      right:-14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 2px;
+      background: rgba(100,116,139,.45);
+    }
+
+    .arrowHead{
+      position:absolute;
+      right:-18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid rgba(100,116,139,.45);
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+
+    .node:last-child .arrowLine,
+    .node:last-child .arrowHead{ display:none; }
+
+    .leakMap{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+
+    .funnel{
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .funnelRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+      background: var(--soft);
+    }
+
+    .funnelRow:last-child{ margin-bottom:0; }
+
+    .funnelRow .label{ font-weight: 900; color: var(--ink); font-size: 13px; }
+    .funnelRow .hint{ color: var(--muted); font-size: 12px; }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      border: 1px solid rgba(226,232,240,.90);
+      background: #fff;
+      color: var(--ink);
+      white-space:nowrap;
+    }
+
+    .chip.red{ border-color: rgba(239,68,68,.25); background: rgba(239,68,68,.06); }
+    .chip.orange{ border-color: rgba(245,158,11,.26); background: rgba(245,158,11,.08); }
+    .chip.green{ border-color: rgba(22,163,74,.24); background: rgba(22,163,74,.08); }
+
+    .bars{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+
+    .bar{
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .barTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .barTop .k{ font-weight: 900; color: var(--ink); }
+    .barTop .v{ font-weight: 900; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+    .barTrack{
+      width:100%;
+      height: 10px;
+      background: var(--soft2);
+      border-radius: 999px;
+      overflow:hidden;
+      border: 1px solid rgba(226,232,240,.85);
+    }
+
+    .barFill{
+      height: 100%;
+      width: 60%;
+      background: linear-gradient(90deg, rgba(37,99,235,.95), rgba(14,165,233,.95));
+      border-radius: 999px;
+    }
+
+    .barFill.gray{
+      background: linear-gradient(90deg, rgba(100,116,139,.85), rgba(71,85,105,.85));
+    }
+
+    
+    .optionGrid{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .option{
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .option .head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .option .title2{ font-weight: 900; font-size: 18px; color: var(--ink); }
+    .option .sub2{ color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .price{
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      white-space:nowrap;
+    }
+
+    .option.gray{ background: linear-gradient(135deg, #fff, #f8fafc); }
+    .option.blue{ background: linear-gradient(135deg, rgba(37,99,235,.08), rgba(14,165,233,.06)); border-color: rgba(37,99,235,.18); }
+
+    .list{ margin: 0; padding: 0; list-style:none; display:flex; flex-direction:column; gap: 10px; }
+
+    .li{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(226,232,240,.85);
+      background: rgba(255,255,255,.65);
+    }
+
+    .li .ic{
+      width: 26px; height: 26px; border-radius: 10px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 900;
+      font-size: 12px;
+      color: white;
+      flex: 0 0 auto;
+    }
+
+    .ic.gray{ background: #64748b; }
+    .ic.blue{ background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .ic.green{ background: var(--good); }
+    .ic.orange{ background: var(--warn); }
+
+    .li .txt{ flex: 1; }
+    .li .txt b{ color: var(--ink); }
+    .li .txt div{ color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 2px; }
+
+    
+    .calc{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+
+    .inputs{
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .field{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 10px;
+      align-items:center;
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px solid rgba(226,232,240,.85);
+      margin-bottom: 10px;
+    }
+    .field:last-child{ margin-bottom:0; }
+
+    .field label{ font-weight: 900; color: var(--ink); font-size: 12px; }
+    .field .help{ font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+    .field input{
+      width:100%;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,.55);
+      background: #fff;
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--ink);
+      outline:none;
+    }
+
+    .results{
+      background: linear-gradient(135deg, rgba(37,99,235,.08), rgba(14,165,233,.06));
+      border: 1px solid rgba(37,99,235,.18);
+      border-radius: 16px;
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .resultCard{
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(226,232,240,.85);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .resultCard .k{ color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .resultCard .v{ margin-top: 6px; font-size: 22px; font-weight: 950; color: var(--ink); }
+    .resultCard .s{ margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .spark{
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(226,232,240,.85);
+      background: rgba(255,255,255,.60);
+      overflow:hidden;
+      margin-top: 10px;
+    }
+    .spark > div{
+      height:100%;
+      width: 50%;
+      background: linear-gradient(90deg, rgba(22,163,74,.92), rgba(14,165,233,.92));
+    }
+
+    
+    .timeline{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items:stretch;
+    }
+    .step{
+      background:#fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .step .n{
+      width: 32px; height: 32px; border-radius: 12px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 950;
+      color:white;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      margin-bottom: 10px;
+    }
+    .step .t{ font-weight: 950; color: var(--ink); margin-bottom: 6px; }
+    .step .d{ color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    
+    .printNote{
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      margin-top: 8px;
+      text-align:center;
+    }
+
+    @media (max-width: 980px){
+      .slide{ padding: 30px 18px; }
+      .grid2{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .grid4{ grid-template-columns: 1fr 1fr; }
+      .flow{ grid-template-columns: 1fr; }
+      .node .arrowLine, .node .arrowHead{ display:none; }
+      .leakMap{ grid-template-columns: 1fr; }
+      .optionGrid{ grid-template-columns: 1fr; }
+      .calc{ grid-template-columns: 1fr; }
+      .timeline{ grid-template-columns: 1fr; }
+      .title{ font-size: 34px; }
+    }
+
+    @media print{
+      body{ background: white; }
+      .deck{ background: white; padding: 0; }
+      .topbar{ display:none; }
+      .slides{ gap: 0; }
+      .slide{ break-inside: avoid; page-break-inside: avoid; margin: 0; border-radius: 0; box-shadow:none; border: none; }
+      .slide.dark{ color: #0f172a; background: white; border: none; }
+      .kicker{ color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; }
+      .title, .subtitle{ color: #0f172a; }
+      .subtitle{ color: #475569; }
+      .metaTag{ color: #0f172a; background: #f8fafc; border: 1px solid #e2e8f0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="dot"></div>
+          <div>
+            <div class="name">Offer Comparison</div>
+            <div class="sub">Cleveland Masters of Disasters — Two growth paths</div>
+          </div>
+        </div>
+        <div class="nav">
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slides">
+
+      
+      <section class="slide dark" id="s0" style="padding:54px 46px;">
+        <span class="kicker">CMOD • Growth options • December 15, 2025</span>
+        <div class="title">Two ways to grow CMOD.</div>
+        <div class="subtitle">
+          One is a marketing service.<br>
+          The other is a full capture‑to‑close system that protects revenue.
+        </div>
+        <div class="metaRow">
+          <span class="metaTag">Focused on: Residential emergency restoration</span>
+          <span class="metaTag">Service radius: Cleveland + suburbs</span>
+          <span class="metaTag">Decision lens: control + speed + ROI</span>
+        </div>
+        <div style="margin-top:34px; display:grid; grid-template-columns: 1.15fr .85fr; gap:16px; align-items:stretch;">
+          <div class="card" style="background: rgba(255,255,255,.06); border-color: rgba(226,232,240,.16);">
+            <div class="story" style="color: rgba(255,255,255,.92);">The core question</div>
+            <div class="storyline" style="color: rgba(255,255,255,.72);">
+              Do we want <b>more traffic</b>… or do we want a system that <b>captures the demand you already have</b>
+              and turns it into booked jobs reliably — including nights, weekends, and storm spikes?
+            </div>
+          </div>
+          <div class="card" style="background: rgba(255,255,255,.06); border-color: rgba(226,232,240,.16);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="color: rgba(255,255,255,.72); font-weight:900; font-size:12px; text-transform:uppercase; letter-spacing:.10em;">What this deck does</div>
+                <div style="margin-top:10px; color: rgba(255,255,255,.90); font-weight:950; font-size:16px; line-height:1.35;">
+                  Makes the decision feel obvious — without hype.
+                </div>
+              </div>
+              <div style="width:56px; height:56px; border-radius:18px; background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(14,165,233,.95)); display:flex; align-items:center; justify-content:center; color:white; font-weight:950;">
+                →
+              </div>
+            </div>
+            <div style="margin-top:12px; color: rgba(255,255,255,.70); font-size:13px; line-height:1.6;">
+              You’ll see the tradeoffs in plain English, with visuals.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s1">
+        <span class="kicker light">90‑second summary</span>
+        <div class="story">Here’s the simplest way to see it.</div>
+        <div class="storyline">
+          In emergency restoration, you don’t lose money because you “don’t get leads.”
+          You lose money because <b>the right leads arrive at the wrong time</b> and the follow‑up system can’t keep up.
+        </div>
+        <div class="divider"></div>
+        <div class="grid3">
+          <div class="card">
+            <h3>Approach A</h3>
+            <div class="muted">Traditional marketing package</div>
+            <div style="margin-top:12px;" class="badge gray"><span class="dot" style="background:#64748b"></span> Better visibility</div>
+            <div style="margin-top:10px;" class="badge orange"><span class="dot" style="background:var(--warn)"></span> Conversion depends on internal ops</div>
+            <div style="margin-top:12px; font-size:13px; color:var(--muted); line-height:1.6;">
+              Great when your team already has speed‑to‑lead, follow‑up consistency, and clean pipeline tracking.
+            </div>
+          </div>
+          <div class="card" style="border-color: rgba(37,99,235,.22); background: linear-gradient(135deg, rgba(37,99,235,.06), rgba(14,165,233,.05));">
+            <h3>Approach B</h3>
+            <div class="muted">Operating system install</div>
+            <div style="margin-top:12px;" class="badge"><span class="dot"></span> Captures leads 24/7</div>
+            <div style="margin-top:10px;" class="badge green"><span class="dot" style="background:var(--good)"></span> Protects revenue + increases close rate</div>
+            <div style="margin-top:12px; font-size:13px; color:var(--muted); line-height:1.6;">
+              Built for businesses where “missed calls” and delayed responses are the real revenue leak.
+            </div>
+          </div>
+          <div class="card">
+            <h3>What decides it</h3>
+            <div class="muted">Not preference — reality</div>
+            <div style="margin-top:12px;" class="callout">
+              <div style="font-weight:950; color:var(--ink);">If you’re already converting every lead…</div>
+              <div class="muted" style="margin-top:6px; font-size:13px; line-height:1.6;">A marketing package can be enough.</div>
+              <div class="divider"></div>
+              <div style="font-weight:950; color:var(--ink);">If leads slip after-hours or follow‑up is inconsistent…</div>
+              <div class="muted" style="margin-top:6px; font-size:13px; line-height:1.6;">You need an operating system, not more marketing.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s2">
+        <span class="kicker light">The reality of emergency leads</span>
+        <div class="story">The lead is “hot”… for minutes. Not days.</div>
+        <div class="storyline">
+          When someone’s basement floods, they call whoever answers.
+          The best marketing in the world can’t save a slow response.
+        </div>
+
+        <div class="grid2" style="margin-top:18px;">
+          <div class="card white">
+            <h3>How jobs get won (practically)</h3>
+            <div class="flow" style="margin-top:12px;">
+              <div class="node accent">
+                <div class="t">1) Emergency happens</div>
+                <div class="d">Stress is high. Urgency is real.</div>
+                <span class="arrowLine"></span><span class="arrowHead"></span>
+              </div>
+              <div class="node">
+                <div class="t">2) Search + calls</div>
+                <div class="d">Google, maps, Facebook, referrals.</div>
+                <span class="arrowLine"></span><span class="arrowHead"></span>
+              </div>
+              <div class="node">
+                <div class="t">3) First responder wins</div>
+                <div class="d">Answer + schedule beats “we’ll call you back.”</div>
+                <span class="arrowLine"></span><span class="arrowHead"></span>
+              </div>
+              <div class="node">
+                <div class="t">4) Confirm + show up</div>
+                <div class="d">Clear ETA + reminders reduce drop‑off.</div>
+                <span class="arrowLine"></span><span class="arrowHead"></span>
+              </div>
+              <div class="node accent">
+                <div class="t">5) Job booked</div>
+                <div class="d">Revenue locked in. Reviews follow.</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="callout">
+              <b>Translation:</b> Marketing gets attention. <b>Speed + follow‑up</b> turns attention into jobs.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>What CMOD needs most</h3>
+            <div class="muted">Not “more ideas.” A reliable machine.</div>
+            <div class="divider"></div>
+            <div class="bars">
+              <div class="bar">
+                <div class="barTop"><div class="k">Speed‑to‑lead</div><div class="v">minutes, not hours</div></div>
+                <div class="barTrack"><div class="barFill" style="width: 88%"></div></div>
+              </div>
+              <div class="bar">
+                <div class="barTop"><div class="k">Follow‑up consistency</div><div class="v">every lead gets touched</div></div>
+                <div class="barTrack"><div class="barFill" style="width: 80%"></div></div>
+              </div>
+              <div class="bar">
+                <div class="barTop"><div class="k">Visibility + accountability</div><div class="v">no “where did it go?”</div></div>
+                <div class="barTrack"><div class="barFill" style="width: 74%"></div></div>
+              </div>
+              <div class="bar">
+                <div class="barTop"><div class="k">Storm mode</div><div class="v">when volume spikes</div></div>
+                <div class="barTrack"><div class="barFill" style="width: 70%"></div></div>
+              </div>
+            </div>
+            <div style="margin-top:12px; font-size:12px; color:var(--muted);">
+              (Bars are directional — to show priority, not to claim current performance.)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s3">
+        <span class="kicker light">Where money leaks (even with good marketing)</span>
+        <div class="story">Most revenue leaks happen after the lead arrives.</div>
+        <div class="storyline">
+          This is why Enzo can feel frustrated with an agency: the agency can show “traffic” and “clicks,”
+          while the business still feels like it’s missing jobs.
+        </div>
+
+        <div class="leakMap" style="margin-top:18px;">
+          <div class="funnel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <div style="font-weight:950; color:var(--ink);">Leak Map</div>
+              <span class="chip orange">This is the real battleground</span>
+            </div>
+
+            <div class="funnelRow">
+              <div>
+                <div class="label">Lead comes in</div>
+                <div class="hint">Call / form / DM</div>
+              </div>
+              <span class="chip green">Good</span>
+            </div>
+
+            <div class="funnelRow">
+              <div>
+                <div class="label">Missed call / slow reply</div>
+                <div class="hint">After‑hours / busy crew / no dispatcher</div>
+              </div>
+              <span class="chip red">Leak</span>
+            </div>
+
+            <div class="funnelRow">
+              <div>
+                <div class="label">No consistent follow‑up</div>
+                <div class="hint">They call the next company</div>
+              </div>
+              <span class="chip red">Leak</span>
+            </div>
+
+            <div class="funnelRow">
+              <div>
+                <div class="label">No clean handoff</div>
+                <div class="hint">No ETA, no reminders, no confirmation</div>
+              </div>
+              <span class="chip orange">Leak</span>
+            </div>
+
+            <div class="funnelRow">
+              <div>
+                <div class="label">No tracking by source</div>
+                <div class="hint">Hard to see what actually produces revenue</div>
+              </div>
+              <span class="chip orange">Leak</span>
+            </div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, rgba(239,68,68,.06), rgba(245,158,11,.08)); border-color: rgba(245,158,11,.24);">
+            <h3>Why this matters</h3>
+            <div class="muted" style="line-height:1.7;">
+              If even a handful of leads slip each week, the “cheap” option becomes expensive.
+              This is where the decision should be made.
+            </div>
+            <div class="divider"></div>
+            <div class="callout" style="background: rgba(255,255,255,.65);">
+              <b>Quiet truth:</b> Most agencies stop at “lead flow.”
+              A real growth partner owns <b>capture + response + follow‑up</b>.
+            </div>
+            <div style="margin-top:12px; color: var(--muted); font-size:12px;">
+              (We’ll quantify this on the ROI slide with CMOD’s numbers.)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s4">
+        <span class="kicker light">Option A</span>
+        <div class="story">Traditional marketing package (Locallogy proposal)</div>
+        <div class="storyline">
+          This is a solid, recognizable category: website updates, local SEO, Google Business Profile, ads management,
+          plus basic CRM/automation support.
+        </div>
+
+        <div class="optionGrid" style="margin-top:18px;">
+          <div class="option gray">
+            <div class="head">
+              <div>
+                <div class="title2">What you’re buying</div>
+                <div class="sub2">Traffic + visibility + steady lead flow</div>
+              </div>
+              <div class="price">$7,100 setup + $1,500/mo</div>
+            </div>
+            <ul class="list">
+              <li class="li"><div class="ic gray">SEO</div><div class="txt"><b>Local SEO</b><div>On‑site work + backlinks + content (longer time to mature)</div></div></li>
+              <li class="li"><div class="ic gray">GBP</div><div class="txt"><b>Google Business Profile</b><div>Posts, Q&A, reviews, local ranking factors</div></div></li>
+              <li class="li"><div class="ic gray">ADS</div><div class="txt"><b>Facebook ads management</b><div>Ongoing tuning and reporting</div></div></li>
+              <li class="li"><div class="ic gray">CRM</div><div class="txt"><b>CRM + automation support</b><div>Basic workflows (depends on how it’s implemented + used)</div></div></li>
+            </ul>
+          </div>
+
+          <div class="option" style="background: linear-gradient(135deg, rgba(100,116,139,.08), rgba(71,85,105,.06));">
+            <div class="head">
+              <div>
+                <div class="title2">What it doesn’t solve by itself</div>
+                <div class="sub2">The “lead arrived, but didn’t convert” problem</div>
+              </div>
+              <span class="badge orange"><span class="dot" style="background:var(--warn)"></span> Common bottleneck</span>
+            </div>
+            <ul class="list">
+              <li class="li"><div class="ic orange">⏱</div><div class="txt"><b>After‑hours capture</b><div>If nobody answers, marketing can’t close the deal.</div></div></li>
+              <li class="li"><div class="ic orange">📲</div><div class="txt"><b>Fast follow‑up</b><div>"We’ll call back" loses to "we’re on the way."</div></div></li>
+              <li class="li"><div class="ic orange">🧾</div><div class="txt"><b>Clean handoffs</b><div>Scheduling, ETAs, reminders, confirmations.</div></div></li>
+              <li class="li"><div class="ic orange">🔎</div><div class="txt"><b>Revenue‑level visibility</b><div>Seeing which channels produce real booked jobs.</div></div></li>
+            </ul>
+            <div class="divider"></div>
+            <div class="callout" style="background: rgba(255,255,255,.70);">
+              <b>Bottom line:</b> Option A improves demand generation.
+              It assumes the conversion machine is already tight.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s5">
+        <span class="kicker light">Option B</span>
+        <div class="story">Operating system install (Reshape / Grand Slam)</div>
+        <div class="storyline">
+          This is a different category: not “more marketing,” but a unified system that captures demand,
+          responds fast, follows up automatically, and makes the pipeline visible.
+        </div>
+
+        <div class="optionGrid" style="margin-top:18px;">
+          <div class="option blue">
+            <div class="head">
+              <div>
+                <div class="title2">What you’re buying</div>
+                <div class="sub2">Control + speed + consistency (end‑to‑end)</div>
+              </div>
+              <div class="price">$30K–$60K (6‑month install range)</div>
+            </div>
+            <ul class="list">
+              <li class="li"><div class="ic blue">24/7</div><div class="txt"><b>Speed‑to‑lead engine</b><div>Instant text + call routing + scheduling paths</div></div></li>
+              <li class="li"><div class="ic blue">CRM</div><div class="txt"><b>Pipeline + accountability</b><div>Every lead tracked, owned, and followed to outcome</div></div></li>
+              <li class="li"><div class="ic blue">AUTO</div><div class="txt"><b>Follow‑up that doesn’t miss</b><div>Sequences for “missed call”, “quote sent”, “no answer”, “booking reminders”</div></div></li>
+              <li class="li"><div class="ic blue">⚡</div><div class="txt"><b>Storm mode</b><div>When volume spikes, the system scales — humans don’t have to.</div></div></li>
+            </ul>
+          </div>
+
+          <div class="option" style="background: linear-gradient(135deg, rgba(22,163,74,.07), rgba(14,165,233,.06)); border-color: rgba(22,163,74,.20);">
+            <div class="head">
+              <div>
+                <div class="title2">Why it feels “easier” to run</div>
+                <div class="sub2">Because fewer things depend on perfect humans</div>
+              </div>
+              <span class="badge green"><span class="dot" style="background:var(--good)"></span> Reduces chaos</span>
+            </div>
+            <ul class="list">
+              <li class="li"><div class="ic green">✓</div><div class="txt"><b>Less vendor juggling</b><div>Fewer moving parts, fewer handoffs, fewer surprises.</div></div></li>
+              <li class="li"><div class="ic green">✓</div><div class="txt"><b>More ownership</b><div>The system is built around CMOD’s reality and is documented for your team.</div></div></li>
+              <li class="li"><div class="ic green">✓</div><div class="txt"><b>Clear daily picture</b><div>What came in, what was touched, what booked, what didn’t.</div></div></li>
+              <li class="li"><div class="ic green">✓</div><div class="txt"><b>Revenue protection first</b><div>Instead of hoping more leads fixes conversion gaps.</div></div></li>
+            </ul>
+            <div class="divider"></div>
+            <div class="callout" style="background: rgba(255,255,255,.75);">
+              <b>Bottom line:</b> Option B is built for teams that want a reliable machine,
+              not a monthly “marketing report.”
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s6">
+        <span class="kicker light">The difference in one picture</span>
+        <div class="story">Option A helps you attract attention. Option B helps you keep it.</div>
+        <div class="storyline">Same market. Different leverage point.</div>
+
+        <div class="grid2" style="margin-top:18px;">
+          <div class="card white">
+            <h3>Option A: Marketing service flow</h3>
+            <div class="flow" style="margin-top:12px;">
+              <div class="node gray"><div class="t">Ads + SEO</div><div class="d">Traffic and visibility go up.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node gray"><div class="t">Website</div><div class="d">Pages + local landing pages.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node gray"><div class="t">Lead happens</div><div class="d">Calls/forms arrive.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node"><div class="t">Internal ops</div><div class="d">Answering + follow‑up depends on the team.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node"><div class="t">Booked job</div><div class="d">Wins vary by response speed.</div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="callout"><b>Risk:</b> if the team is busy, the best campaigns still leak.</div>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, rgba(37,99,235,.07), rgba(14,165,233,.06)); border-color: rgba(37,99,235,.18);">
+            <h3>Option B: Capture‑to‑close system</h3>
+            <div class="flow" style="margin-top:12px;">
+              <div class="node accent"><div class="t">Ads + SEO</div><div class="d">Demand enters the system.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node accent"><div class="t">Instant response</div><div class="d">Auto‑text + routing + scheduling paths.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node accent"><div class="t">Follow‑up engine</div><div class="d">No lead goes untouched.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node accent"><div class="t">Pipeline visibility</div><div class="d">Owner can see status at any time.</div><span class="arrowLine"></span><span class="arrowHead"></span></div>
+              <div class="node accent"><div class="t">Booked job</div><div class="d">Conversion becomes consistent.</div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="callout"><b>Advantage:</b> results depend less on perfect timing and memory.</div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s7">
+        <span class="kicker light">Why teams reject agencies</span>
+        <div class="story">Most frustration is about control — not competence.</div>
+        <div class="storyline">
+          Owners don’t like feeling dependent on a vendor for answers.
+          This is the difference between a service you rent and a system you own.
+        </div>
+
+        <div class="grid3" style="margin-top:18px;">
+          <div class="card">
+            <h3>What owners want</h3>
+            <div class="muted" style="line-height:1.7;">
+              A clear line from <b>lead → response → booked job</b>.
+              And a way to see it without chasing anyone.
+            </div>
+            <div class="divider"></div>
+            <div class="badge green"><span class="dot" style="background:var(--good)"></span> Visibility builds trust</div>
+          </div>
+          <div class="card">
+            <h3>What vendors usually sell</h3>
+            <div class="muted" style="line-height:1.7;">
+              Clicks, impressions, rankings.
+              Helpful — but not the same as revenue certainty.
+            </div>
+            <div class="divider"></div>
+            <div class="badge orange"><span class="dot" style="background:var(--warn)"></span> Metrics can hide leaks</div>
+          </div>
+          <div class="card" style="border-color: rgba(37,99,235,.22); background: linear-gradient(135deg, rgba(37,99,235,.06), rgba(14,165,233,.05));">
+            <h3>What the OS changes</h3>
+            <div class="muted" style="line-height:1.7;">
+              Ownership. Documentation. Dashboards.
+              A system that behaves the same on a Tuesday and during a storm.
+            </div>
+            <div class="divider"></div>
+            <div class="badge"><span class="dot"></span> Control returns to CMOD</div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s8">
+        <span class="kicker light">The “no‑drama” ROI lens</span>
+        <div class="story">If the system prevents a few missed jobs, it pays for itself.</div>
+        <div class="storyline">
+          This is the cleanest way to look at price without emotion:
+          <b>What does one missed job cost?</b> Then multiply by how many slip per month.
+        </div>
+
+        <div class="calc" style="margin-top:18px;">
+          <div class="inputs">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+              <div style="font-weight:950; color:var(--ink);">Plug in CMOD’s numbers</div>
+              <span class="chip">Live calculator</span>
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Average job value ($)</label>
+                <div class="help">Use a conservative average</div>
+              </div>
+              <input id="jobValue" type="number" value="5000" min="0" step="100" />
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Missed leads per week</label>
+                <div class="help">Missed calls / slow replies / no follow‑up</div>
+              </div>
+              <input id="missedPerWeek" type="number" value="2" min="0" step="1" />
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Close rate on qualified leads (%)</label>
+                <div class="help">If you respond fast</div>
+              </div>
+              <input id="closeRate" type="number" value="35" min="0" max="100" step="1" />
+            </div>
+
+            <div class="field">
+              <div>
+                <label>Grand Slam monthly cost ($)</label>
+                <div class="help">Use anywhere in the range</div>
+              </div>
+              <input id="monthlyCost" type="number" value="7000" min="0" step="250" />
+            </div>
+
+            <div style="margin-top:10px; font-size:12px; color:var(--muted); line-height:1.55;">
+              Note: this estimates <b>recovered revenue</b> from better capture/follow‑up. It doesn’t assume new demand.
+            </div>
+          </div>
+
+          <div class="results">
+            <div class="resultCard">
+              <div class="k">Estimated lost revenue per month</div>
+              <div class="v" id="lostPerMonth">—</div>
+              <div class="s">If those missed leads had been captured and followed up properly.</div>
+            </div>
+
+            <div class="resultCard">
+              <div class="k">Break‑even jobs per month</div>
+              <div class="v" id="breakevenJobs">—</div>
+              <div class="s">How many extra booked jobs cover the monthly system cost.</div>
+            </div>
+
+            <div class="resultCard">
+              <div class="k">Net upside estimate</div>
+              <div class="v" id="netUpside">—</div>
+              <div class="s">Lost revenue minus system cost (directional, not a promise).</div>
+              <div class="spark"><div id="sparkFill"></div></div>
+            </div>
+
+            <div class="callout" style="background: rgba(255,255,255,.70);">
+              <b>Why this works:</b> it turns price into a simple question: “How many jobs does it take?”
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s9">
+        <span class="kicker light">Investment (in the right frame)</span>
+        <div class="story">This isn’t “more marketing spend.” It’s a revenue‑protection install.</div>
+        <div class="storyline">
+          When price is viewed next to “what leaks,” it stops being scary and starts being logical.
+        </div>
+
+        <div class="grid2" style="margin-top:18px;">
+          <div class="card white">
+            <h3>Option A (from proposal)</h3>
+            <div class="row" style="margin-top:10px;">
+              <span class="badge gray"><span class="dot" style="background:#64748b"></span> Setup: $7,100</span>
+              <span class="badge gray"><span class="dot" style="background:#64748b"></span> Monthly: $1,500</span>
+              <span class="badge gray"><span class="dot" style="background:#64748b"></span> 6‑month total: $16,100</span>
+            </div>
+            <div class="divider"></div>
+            <div class="muted" style="line-height:1.7;">
+              Best if CMOD already has a tight conversion machine and simply needs more inbound volume.
+            </div>
+          </div>
+
+          <div class="card" style="border-color: rgba(37,99,235,.22); background: linear-gradient(135deg, rgba(37,99,235,.06), rgba(14,165,233,.05));">
+            <h3>Option B (Grand Slam install)</h3>
+            <div class="row" style="margin-top:10px;">
+              <span class="badge"><span class="dot"></span> 6‑month install: $30K–$60K</span>
+              <span class="badge"><span class="dot"></span> Monthly equivalent: $5K–$9K</span>
+            </div>
+            <div class="divider"></div>
+            <div class="callout" style="background: rgba(255,255,255,.72);">
+              <b>Simple lens:</b> if the system prevents even a few missed jobs per month, it’s self‑funded.
+              (Use the ROI slide with CMOD’s conservative numbers.)
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="card" style="background: linear-gradient(135deg, rgba(15,23,42,.04), rgba(37,99,235,.04)); border-color: rgba(37,99,235,.12);">
+          <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; justify-content:space-between;">
+            <div style="min-width: 260px;">
+              <div style="font-weight:950; font-size:16px; color:var(--ink);">What the higher investment is really buying</div>
+              <div class="muted" style="margin-top:6px; line-height:1.7;">
+                A system that keeps working when the phone rings at 11pm.
+              </div>
+            </div>
+            <div class="row">
+              <span class="chip green">Speed‑to‑lead</span>
+              <span class="chip green">Follow‑up</span>
+              <span class="chip green">Tracking</span>
+              <span class="chip green">Storm mode</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s10">
+        <span class="kicker light">How this becomes real (fast)</span>
+        <div class="story">The goal is simple: protect revenue in week one.</div>
+        <div class="storyline">
+          We don’t wait months for “marketing to mature” before you feel impact.
+          The system focuses on the highest‑leverage win first: <b>capture + response + follow‑up.</b>
+        </div>
+
+        <div class="timeline" style="margin-top:18px;">
+          <div class="step">
+            <div class="n">1</div>
+            <div class="t">Install the capture paths</div>
+            <div class="d">Missed‑call automation, instant response, routing, basic scheduling flows.</div>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <div class="t">Make the pipeline visible</div>
+            <div class="d">Stages, ownership, alerts, and a daily “what happened” view.</div>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <div class="t">Lock in follow‑up</div>
+            <div class="d">Sequences that trigger automatically based on reality: no answer, quote sent, reschedule.</div>
+          </div>
+          <div class="step">
+            <div class="n">4</div>
+            <div class="t">Scale demand safely</div>
+            <div class="d">Ads + local presence get turned up once conversion is protected.</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="callout">
+          <b>Operator truth:</b> when conversion is protected, spending on demand becomes safer.
+        </div>
+      </section>
+
+      
+      <section class="slide" id="s11">
+        <span class="kicker light">The decision (without pressure)</span>
+        <div class="story">Which problem are we solving first?</div>
+        <div class="storyline">
+          Both options can “do marketing.”
+          Only one option is built to remove the specific pain CMOD actually feels:
+          <b>missed opportunities because the system can’t keep up.</b>
+        </div>
+
+        <div class="grid2" style="margin-top:18px;">
+          <div class="card white">
+            <h3>If the problem is mainly “visibility”</h3>
+            <div class="muted" style="line-height:1.7;">
+              Option A can be enough.
+              You’ll get local SEO, GBP work, and ads support.
+            </div>
+            <div class="divider"></div>
+            <div class="badge gray"><span class="dot" style="background:#64748b"></span> Works when ops are already tight</div>
+          </div>
+
+          <div class="card" style="border-color: rgba(37,99,235,.22); background: linear-gradient(135deg, rgba(37,99,235,.06), rgba(14,165,233,.05));">
+            <h3>If the problem is “leads slip + follow‑up breaks”</h3>
+            <div class="muted" style="line-height:1.7;">
+              Option B is the clean answer.
+              It’s built to capture demand and convert it consistently.
+            </div>
+            <div class="divider"></div>
+            <div class="badge"><span class="dot"></span> Built for emergency services reality</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="card" style="background: linear-gradient(135deg, rgba(15,23,42,.06), rgba(37,99,235,.06)); border-color: rgba(37,99,235,.14);">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="min-width:260px;">
+              <div style="font-weight:950; font-size:18px; color:var(--ink);">Recommended outcome</div>
+              <div class="muted" style="margin-top:6px; line-height:1.7;">
+                A system where CMOD can confidently say:
+                <b>“If a lead comes in, it gets handled.”</b>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chip green">Less leak</span>
+              <span class="chip green">More booked jobs</span>
+              <span class="chip green">More control</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="slide dark" id="s12" style="padding:52px 46px;">
+        <span class="kicker">Closing</span>
+        <div class="title" style="font-size: 40px;">If CMOD wants control, the path is clear.</div>
+        <div class="subtitle">
+          We can keep buying marketing… or we can install the system that makes every dollar of marketing work harder.
+        </div>
+
+        <div style="margin-top:26px; display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div class="card" style="background: rgba(255,255,255,.06); border-color: rgba(226,232,240,.16);">
+            <div style="font-weight:950; color: rgba(255,255,255,.92);">What you get immediately</div>
+            <div style="margin-top:10px; color: rgba(255,255,255,.72); line-height:1.7;">
+              • A 24/7 response path<br>
+              • Follow‑up that doesn’t forget<br>
+              • Pipeline you can see at a glance
+            </div>
+          </div>
+          <div class="card" style="background: rgba(255,255,255,.06); border-color: rgba(226,232,240,.16);">
+            <div style="font-weight:950; color: rgba(255,255,255,.92);">What that changes</div>
+            <div style="margin-top:10px; color: rgba(255,255,255,.72); line-height:1.7;">
+              • Fewer missed jobs<br>
+              • Higher conversion consistency<br>
+              • Less chaos during storms
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px; background: rgba(255,255,255,.08); border: 1px solid rgba(226,232,240,.16); border-radius: 18px; padding: 16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div style="color: rgba(255,255,255,.86); font-weight:950;">Next step (simple)</div>
+            <div style="color: rgba(255,255,255,.68); font-size:13px;">If aligned, we start Week 1 install immediately.</div>
+          </div>
+          <div style="margin-top:10px; color: rgba(255,255,255,.78); line-height:1.7;">
+            Approve the install range → kickoff → implement capture + follow‑up → then scale demand safely.
+          </div>
+        </div>
+
+        
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    // Presenter mode: increases spacing + hides the top bar (for clean screen share)
+        }
+
+    // ROI calculator
+    function fmtMoney(n){
+      if(!isFinite(n)) return '—';
+      return '$' + Math.round(n).toLocaleString();
+    }
+
+    function clamp(n, min, max){
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function calc(){
+      const jobValue = parseFloat(document.getElementById('jobValue').value || 0);
+      const missedPerWeek = parseFloat(document.getElementById('missedPerWeek').value || 0);
+      const closeRate = parseFloat(document.getElementById('closeRate').value || 0) / 100;
+      const monthlyCost = parseFloat(document.getElementById('monthlyCost').value || 0);
+
+      // Missed qualified leads per month (approx 4.33 weeks)
+      const missedPerMonth = missedPerWeek * 4.33;
+      // Expected recovered jobs = missed leads * close rate
+      const recoveredJobs = missedPerMonth * closeRate;
+      // Lost revenue = recoveredJobs * job value
+      const lostRevenue = recoveredJobs * jobValue;
+      // Break-even jobs = monthlyCost / jobValue
+      const breakeven = jobValue > 0 ? (monthlyCost / jobValue) : 0;
+      // Net upside
+      const net = lostRevenue - monthlyCost;
+
+      document.getElementById('lostPerMonth').textContent = fmtMoney(lostRevenue);
+      document.getElementById('breakevenJobs').textContent = (jobValue > 0 ? (breakeven.toFixed(2) + ' jobs') : '—');
+      document.getElementById('netUpside').textContent = (isFinite(net) ? (net >= 0 ? '+' : '') + fmtMoney(net) : '—');
+
+      // Spark fill: show percent of lost revenue vs cost (bounded)
+      let pct = 0;
+      if(monthlyCost > 0){
+        pct = (lostRevenue / monthlyCost) * 50; // 50% = break-even
+      }
+      pct = clamp(pct, 6, 100);
+      document.getElementById('sparkFill').style.width = pct + '%';
+      document.getElementById('sparkFill').style.background = (net >= 0)
+        ? 'linear-gradient(90deg, rgba(22,163,74,.92), rgba(14,165,233,.92))'
+        : 'linear-gradient(90deg, rgba(245,158,11,.92), rgba(239,68,68,.92))';
+    }
+
+    ['jobValue','missedPerWeek','closeRate','monthlyCost'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.addEventListener('input', calc);
+    });
+    calc();
+
+    // Optional: smooth anchor navigation via hash
+    if(location.hash){
+      const target = document.querySelector(location.hash);
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
